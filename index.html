@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>cikutra gacor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font yang cerah dan arcade-feel, bukan font generik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Kanit:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-layer sky-layer-back"></div>
+  <div class="sky-layer sky-layer-front"></div>
+
+  <div class="game-shell">
+    <!-- HEADER -->
+    <header class="game-header">
+      <div class="logo-block">
+        <div class="logo-orb">
+          <span class="logo-text"></span>
+        </div>
+        <div class="logo-copy">
+          <span class="site-name">CIKUTRA GACOR</span>
+          <span class="site-tagline">Cikutra Gacor Versi Starlight Animekk</span>
+        </div>
+      </div>
+
+      <div class="header-meters">
+        <div class="meter">
+          <span class="meter-label">Saldo</span>
+          <span id="balanceDisplay" class="meter-value">Rp 100.000,00</span>
+        </div>
+        <div class="meter">
+          <span class="meter-label">Taruhan</span>
+          <span id="betDisplayHeader" class="meter-value">Rp 1.000,00</span>
+        </div>
+        <div class="meter">
+          <span class="meter-label">Kemenangan Terakhir</span>
+          <span id="lastWinDisplay" class="meter-value">Rp 0,00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="game-main">
+      <!-- LEFT PANEL: feature buys & double chance -->
+      <aside class="side-panel left-panel">
+        <button id="buyFreeButton" class="feature-card feature-buy">
+          <div class="badge">BELI</div>
+          <div class="feature-content">
+            <div class="feature-title">PUTARAN GRATIS</div>
+            <div id="buyFreePrice" class="feature-price">Rp 100.000,00</div>
+            <div class="feature-desc">Masuk langsung ke mode free spin.</div>
+          </div>
+        </button>
+
+        <button id="buySuperButton" class="feature-card feature-buy super">
+          <div class="badge">BELI</div>
+          <div class="feature-content">
+            <div class="feature-title">PUTARAN GRATIS SUPER</div>
+            <div id="buySuperPrice" class="feature-price">Rp 500.000,00</div>
+            <div class="feature-desc">Free spin dengan multiplier awal tinggi.</div>
+          </div>
+        </button>
+
+        <button id="doubleChanceButton" class="feature-card feature-toggle">
+          <div class="badge small">TARUHAN</div>
+          <div class="feature-content">
+            <div class="feature-title">PELUANG GANDA</div>
+            <div class="feature-price" id="doubleChanceState">NONAKTIF</div>
+            <div class="feature-desc">
+              Menambah peluang scatter · taruhan naik 25%.
+            </div>
+          </div>
+        </button>
+
+        <div class="info-box">
+          <h3>Info Scatter</h3>
+          <p>
+            4+ simbol <span class="scatter-label">SCATTER</span> di layar
+            memicu Putaran Gratis. Di mode gratis, setiap multiplikator menambah
+            multiplier global.
+          </p>
+        </div>
+      </aside>
+
+      <!-- CENTER: reels -->
+      <section class="reels-panel">
+        <div class="reels-top-banner glow-border">
+          <span>CIKUTRA GACOR KING REQUEST TEMEN GWEH</span>
+        </div>
+
+        <div class="reel-frame glow-border">
+          <div id="reelGrid" class="reel-grid"></div>
+
+          <div id="spinOverlay" class="spin-overlay hidden">
+            <div class="overlay-text">MENANG!</div>
+          </div>
+        </div>
+
+        <div class="bottom-ui">
+          <div class="bottom-cell bottom-info">
+            <span class="bottom-label">KREDIT</span>
+            <span id="creditDisplay" class="bottom-value">Rp 100.000,00</span>
+          </div>
+
+          <div class="bottom-cell bottom-info">
+            <span class="bottom-label">TARUHAN</span>
+            <div class="bet-control">
+              <button id="betDown" class="round-btn">−</button>
+              <span id="betDisplay" class="bottom-value">Rp 1.000,00</span>
+              <button id="betUp" class="round-btn">+</button>
+            </div>
+          </div>
+
+          <div class="bottom-cell bottom-hint">
+            <span id="hintText">Tahan SPASI untuk mode Turbo (demo).</span>
+          </div>
+
+          <div class="bottom-cell bottom-spin">
+            <button id="spinButton" class="spin-btn">
+              <span class="spin-icon">⟳</span>
+              <span class="spin-text">SPIN</span>
+            </button>
+            <button id="autoSpinButton" class="auto-btn">
+              MAIN<br />OTOMATIS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: character / mode info -->
+      <aside class="side-panel right-panel">
+        <div class="character-card glow-border">
+          <!-- Ganti src dengan PNG karakter kamu sendiri -->
+          <div class="character-art">
+            <img src="assets/character.png" alt="Cikutra Guardian" />
+          </div>
+          <div class="character-copy">
+            <div id="modeLabel" class="mode-label">MODE DASAR</div>
+            <div id="freeSpinsLabel" class="free-spins-label hidden">
+              Putaran Gratis: <span id="freeSpinsLeft">0</span>
+            </div>
+            <div id="globalMultiplierLabel" class="global-mult-label hidden">
+              Multiplier global: x<span id="globalMultiplierValue">1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paytable-card">
+          <h3>Simbol &amp; Pembayaran</h3>
+          <p>8+ simbol sama di mana saja di layar memberikan kemenangan.</p>
+          <ul class="paytable-list">
+            <li><span class="symbol-chip chip-premium-1"></span>Permata Ungu – pembayaran tertinggi.</li>
+            <li><span class="symbol-chip chip-premium-2"></span>Permata Merah – tinggi.</li>
+            <li><span class="symbol-chip chip-premium-3"></span>Permata Hijau – menengah.</li>
+            <li><span class="symbol-chip chip-low-1"></span>Permata Biru – rendah.</li>
+            <li><span class="symbol-chip chip-low-2"></span>Permata Kuning – rendah.</li>
+          </ul>
+          <p>
+            <span class="symbol-chip chip-mult"></span>
+            Simbol multiplikator menambah hingga x50 di spin gratis.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- SOUND EFFECTS -->
+  <!-- SOUND EFFECTS & BACKGROUND MUSIC -->
+  <audio id="sfxSpin" src="assets/sfx_spin.mp3" preload="auto"></audio>
+  <audio id="sfxTumble" src="assets/sfx_tumble.mp3" preload="auto"></audio>
+  <audio id="sfxWin" src="assets/sfx_win.mp3" preload="auto"></audio>
+  <audio id="sfxScatter" src="assets/sfx_scatter.mp3" preload="auto"></audio>
+  <!-- Lagu backsound (loop terus) -->
+  <audio id="bgMusic" src="assets/bg_music.mp3" preload="auto" loop></audio>
+
+
+  <script src="game.js"></script>
+</body>
+</html>
